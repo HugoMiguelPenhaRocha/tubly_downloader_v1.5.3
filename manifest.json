@@ -1,0 +1,94 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "1.5.3",
+  "description": "",
+  "default_locale": "en",
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "logo/16.png",
+    "32": "logo/32.png",
+    "48": "logo/48.png",
+    "128": "logo/128.png"
+  },
+  "permissions": [
+    "alarms",
+    "cookies",
+    "declarativeNetRequestWithHostAccess",
+    "downloads",
+    "downloads.open",
+    "identity",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "downloads.ui",
+    "offscreen"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://*.googlevideo.com/*",
+    "https://www.google.com/*",
+    "https://*.tubly.download/*",
+    "https://*.ytb.download/*",
+    "https://*.workers.dev/*"
+  ],
+  "homepage_url": "https://tubly.download",
+  "background": {
+    "service_worker": "libs/CMk9RVmh.js"
+  },
+  "sandbox": {
+    "pages": [
+      "sandbox.html"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "logo/16.png",
+      "32": "logo/32.png",
+      "48": "logo/48.png",
+      "128": "logo/128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "libs/BcdJVTrg.js"
+      ],
+      "css": [
+        "libs/C1ietBuY.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "embed.html",
+        "sandbox.html",
+        "saveas.html",
+        "libs/*",
+        "*.svg"
+      ],
+      "matches": [
+        "https://*.youtube.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+    "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'self'"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://tubly.download/*"
+    ]
+  }
+}
